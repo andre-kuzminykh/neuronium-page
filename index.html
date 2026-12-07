@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neuronium - AI Super Agent</title>
-    
+    <meta name="description" content="Neuronium — AI super agent for people and business. Your AI strategy from Andre AI opens in Neuronium as working agents on your processes — no second sign-in.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Neuronium">
+    <meta property="og:title" content="Neuronium - AI Super Agent">
+    <meta property="og:description" content="Your AI strategy from Andre AI opens in Neuronium as working agents — no second sign-in.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='%23fff'%3ENr%3C/text%3E%3C/svg%3E">
+
     <!-- TailwindCSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -284,6 +293,23 @@
             .nr-feat p { display: none; }
             .nr-path, .nr-cta { margin-top: 0.8rem; }
         }
+        /* narrowest phones (320, iPhone with Display Zoom): the path keeps its three steps in one row without the step numbers */
+        @media (max-width: 359px) {
+            .nr-path li { min-width: 0; padding: 0.5rem 0.35rem; }
+            .nr-path li + li { margin-left: 1rem; }
+            .nr-path li + li::before { left: -0.8rem; }
+            .nr-path b { justify-content: center; font-size: 0.68rem; }
+            .nr-path b i { display: none; }
+        }
+        /* short laptop screens (1366×768 and 1280×720 minus the browser bars): the block fits without scrolling inside */
+        @media (min-width: 768px) and (max-height: 720px) {
+            #andre-ai-section { padding-bottom: 1.5rem; }
+            #andre-ai-section h2 { font-size: 2.75rem; margin-bottom: 0.5rem; }
+            #andre-ai-section .nr-sub { font-size: 1.1rem; margin-bottom: 1.5rem; }
+            .nr-feat { padding: 1.1rem 1.25rem; }
+            .nr-path, .nr-cta { margin-top: 1.25rem; }
+            #pricing-section { padding-bottom: 2rem; }
+        }
         /* phone in landscape (844×390): four cards in a row, names only, the path without notes — the section fits the screen */
         @media (min-width: 600px) and (max-height: 500px) {
             #andre-ai-section { padding-bottom: 0.75rem; }
@@ -300,6 +326,28 @@
             .nr-path span { display: none; }
             .nr-path b { font-size: 0.82rem; }
             .nr-cta { margin-top: 0.7rem; }
+        }
+
+        /* --- Part 4: Fit on every screen --- */
+        /* narrowest phones: NEURONIUM at text-6xl is 351px wide and was cut on both sides at 320 */
+        @media (max-width: 359px) {
+            #hero-section h1 { font-size: 3rem; }
+        }
+        /* phone in landscape: the hero's "Scroll Down" hint sat on the Start button, and the title took the whole height */
+        @media (max-height: 500px) {
+            .scroll-indicator { display: none; }
+            #hero-section { padding-bottom: 1rem; }
+            #hero-section h1 { font-size: min(4.5rem, 12vw); }
+            #hero-section h2 { font-size: 2rem; }
+            #hero-section .main-cta-button { margin-top: 1.75rem; }
+            #footer-section h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+            #footer-section .content-body { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        }
+
+        /* --- Part 5: Reduced motion --- */
+        @media (prefers-reduced-motion: reduce) {
+            body::after, .scroll-indicator .scroller, .main-cta-button:hover { animation: none; }
+            .content-section { transition-duration: 0.01s; }
         }
 
     </style>
@@ -328,7 +376,7 @@
             </a>
 
             <!-- Mobile Menu Button -->
-            <button id="menu-toggle" class="md:hidden z-[101] w-11 h-11 -mr-2.5 flex items-center justify-center" aria-label="Menu">
+            <button id="menu-toggle" class="md:hidden z-[101] w-11 h-11 -mr-2.5 flex items-center justify-center" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
         </div>
@@ -553,8 +601,9 @@
             <!-- ======================= -->
             <!-- SECTION 5: FOOTER CTA   -->
             <!-- ======================= -->
-            <section id="footer-section" class="content-section text-center">
-                <div class="content-body">
+            <!-- the footer bar is in the flow under the content (not absolute): on a short screen (phone in landscape) it covered the Start button -->
+            <section id="footer-section" class="content-section text-center !pb-0">
+                <div class="content-body py-6">
                     <h2 class="text-4xl md:text-6xl font-bold mb-12 max-w-4xl leading-tight">
                         Turn your <span style="color: var(--brand-orange);">data</span><br> into working <span style="color: var(--brand-purple);">intelligence</span>
                     </h2>
@@ -565,7 +614,7 @@
                 </div>
 
                 <!-- Footer Links -->
-                <footer class="w-full bg-[var(--bg-primary)] text-center py-2 absolute bottom-0 left-0">
+                <footer class="shrink-0 w-[calc(100%+2rem)] -mx-4 bg-[var(--bg-primary)] text-center py-2">
                     <div class="container relative mx-auto flex flex-col sm:flex-row justify-center sm:justify-start items-center p-3 gap-4">
                         <!-- Logo -->
                         <a href="#" data-target-section-index="0" class="nav-logo">
@@ -615,7 +664,8 @@
             let wanderTime = 0;
             let blob1State = { x: window.innerWidth * 0.45, y: window.innerHeight * 0.4, scale: 1.0 };
             let blob2State = { x: window.innerWidth * 0.55, y: window.innerHeight * 0.5, scale: 1.0 };
-            let blobTarget = null; 
+            let blobTarget = null;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
             // Menu
             const menuToggle = document.getElementById('menu-toggle');
@@ -630,11 +680,13 @@
                 
                 if (sections[currentSectionIndex]) {
                     sections[currentSectionIndex].classList.remove('is-visible');
+                    sections[currentSectionIndex].inert = true;
                 }
 
                 const newSection = sections[newIndex];
                 if (newSection) {
                     newSection.classList.add('is-visible');
+                    newSection.inert = false;
                      requestAnimationFrame(() => {
                          newSection.scrollTop = 0;
                        });
@@ -657,46 +709,94 @@
                 updateActiveSection(targetIndex);
             };
 
+            // hidden sections are out of the Tab order and of screen readers: focus used to land on invisible buttons
+            sections.forEach((s, i) => { s.inert = i !== currentSectionIndex; });
+
+            // can the visible section still scroll inside in this direction?
+            const canScrollInside = (section, down) => {
+                const scrollBuffer = 5;
+                if (section.scrollHeight <= section.clientHeight) return false;
+                return down
+                    ? section.scrollTop + section.clientHeight < section.scrollHeight - scrollBuffer
+                    : section.scrollTop > scrollBuffer;
+            };
+
             // --- Event Handlers ---
+            // One gesture — one section. A trackpad flick keeps sending decaying wheel events for a second or more after the
+            // finger lifts (macOS inertia); they used to start a second switch once the 800 ms lock ended, skipping "Use Cases".
+            // A switch starts only on a new gesture: after a pause in wheel events, or when the deltas grow again (a new swipe).
+            let lastWheelAt = 0;
+            let lastWheelDelta = 0;
             const wheelHandler = (e) => {
+                const now = performance.now();
+                const delta = Math.abs(e.deltaY);
+                const newGesture = now - lastWheelAt > 200 || (delta > lastWheelDelta * 1.5 && delta > 20);
+                lastWheelAt = now;
+                lastWheelDelta = delta;
+
                 if (isTransitioning) { e.preventDefault(); return; }
                 const currentSection = sections[currentSectionIndex];
                 if (!currentSection) return;
-                const isScrollable = currentSection.scrollHeight > currentSection.clientHeight;
                 const isScrollingDown = e.deltaY > 0;
-                const scrollBuffer = 5;
 
-                if (isScrollable) {
-                    if (isScrollingDown && currentSection.scrollTop + currentSection.clientHeight < currentSection.scrollHeight - scrollBuffer) return;
-                    if (!isScrollingDown && currentSection.scrollTop > scrollBuffer) return;
-                }
+                if (canScrollInside(currentSection, isScrollingDown)) return;
 
                 e.preventDefault();
+                // the tail of a scroll inside a long section (pricing on a phone-sized window) stops at its edge, not in the next section
+                if (!newGesture) return;
                 if (isScrollingDown) navigateToSection(currentSectionIndex + 1);
                 else navigateToSection(currentSectionIndex - 1);
             };
+
+            // --- Keyboard: PageDown / PageUp, arrows, Space, Home / End — before, they scrolled the page behind and nothing changed ---
+            const keyHandler = (e) => {
+                if (e.altKey || e.ctrlKey || e.metaKey) return;
+                if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+                if (!mobileMenu.classList.contains('hidden')) return;
+                let dir = 0;
+                switch (e.key) {
+                    case 'ArrowDown': case 'PageDown': dir = 1; break;
+                    case 'ArrowUp': case 'PageUp': dir = -1; break;
+                    case ' ': if (e.target.closest && e.target.closest('button')) return; dir = e.shiftKey ? -1 : 1; break;
+                    case 'Home': e.preventDefault(); navigateToSection(0); return;
+                    case 'End': e.preventDefault(); navigateToSection(totalSections - 1); return;
+                    default: return;
+                }
+                e.preventDefault();
+                const currentSection = sections[currentSectionIndex];
+                if (currentSection && canScrollInside(currentSection, dir > 0)) {
+                    const step = e.key.startsWith('Arrow') ? 80 : currentSection.clientHeight * 0.85;
+                    currentSection.scrollBy({ top: dir * step, behavior: 'smooth' });
+                    return;
+                }
+                navigateToSection(currentSectionIndex + dir);
+            };
+            window.addEventListener('keydown', keyHandler);
             
             // --- Touch Handlers ---
+            // a swipe that scrolled a long section (pricing on a phone) to its edge stops there; the next swipe moves on
             let touchStartY = 0;
-            const touchStartHandler = (e) => { if (!isTransitioning) touchStartY = e.touches[0].clientY; };
+            let touchStartEdge = { down: true, up: true };
+            const touchStartHandler = (e) => {
+                if (isTransitioning) return;
+                touchStartY = e.touches[0].clientY;
+                const s = sections[currentSectionIndex];
+                touchStartEdge = { down: !canScrollInside(s, true), up: !canScrollInside(s, false) };
+            };
             const touchEndHandler = (e) => {
                 if (isTransitioning) return;
                 const touchEndY = e.changedTouches[0].clientY;
                 const deltaY = touchStartY - touchEndY;
                 if (Math.abs(deltaY) < 50) return;
                 
+                if (!mobileMenu.classList.contains('hidden')) return; // a swipe over the open menu does not move the page behind it
                 const currentSection = sections[currentSectionIndex];
                 if (!currentSection) return;
 
-                const isScrollable = currentSection.scrollHeight > currentSection.clientHeight;
                 const isSwipingUp = deltaY > 0;
-                const scrollBuffer = 5;
+                if (canScrollInside(currentSection, isSwipingUp)) return;
+                if (!(isSwipingUp ? touchStartEdge.down : touchStartEdge.up)) return;
 
-                if (isScrollable) {
-                    if (isSwipingUp && currentSection.scrollTop + currentSection.clientHeight < currentSection.scrollHeight - scrollBuffer) return;
-                    if (!isSwipingUp && currentSection.scrollTop > scrollBuffer) return;
-                }
-                
                 if (isSwipingUp) navigateToSection(currentSectionIndex + 1);
                 else navigateToSection(currentSectionIndex - 1);
             };
@@ -713,15 +813,20 @@
                     const targetIndex = parseInt(link.dataset.targetSectionIndex, 10);
                     navigateToSection(targetIndex);
                     // If mobile menu is open, close it
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
+                    setMenu(false);
                 });
             });
 
             // --- Mobile Menu Toggle ---
+            function setMenu(open) {
+                mobileMenu.classList.toggle('hidden', !open);
+                menuToggle.setAttribute('aria-expanded', String(open));
+            }
             menuToggle.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
+                setMenu(mobileMenu.classList.contains('hidden'));
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) { setMenu(false); menuToggle.focus(); }
             });
 
 
@@ -743,7 +848,7 @@
                     targetY2 = centerY - blobHeight / 2;
                     targetScale2 = 0;
                 } else {
-                    wanderTime += 0.002;
+                    if (!reduceMotion.matches) wanderTime += 0.002;
                     const centerX = window.innerWidth / 2;
                     const centerY = window.innerHeight / 2;
                     const wanderRadiusX = Math.min(centerX, centerY) * 0.45;
@@ -757,7 +862,7 @@
                     targetScale2 = 1.0;
                 }
                 
-                const smoothingFactor = 0.08;
+                const smoothingFactor = reduceMotion.matches ? 1 : 0.08;
                 blob1State.x += (targetX1 - blob1State.x) * smoothingFactor;
                 blob1State.y += (targetY1 - blob1State.y) * smoothingFactor;
                 blob1State.scale += (targetScale1 - blob1State.scale) * smoothingFactor;
@@ -772,11 +877,14 @@
             }
 
             // --- Blob Interaction Logic ---
+            // mouse only: on a touch screen a tap fires mouseenter with no mouseleave, and the blobs shrank into the button for good
             const ctaButtonsWithEffect = document.querySelectorAll('.cta-with-blob-effect');
             ctaButtonsWithEffect.forEach(button => {
-                button.addEventListener('mouseenter', () => { blobTarget = button; });
-                button.addEventListener('mouseleave', () => { blobTarget = null; });
+                button.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !reduceMotion.matches) blobTarget = button; });
+                button.addEventListener('pointerleave', () => { blobTarget = null; });
             });
+            // coming back from Telegram (bfcache) — the blobs wander again
+            window.addEventListener('pageshow', () => { blobTarget = null; });
 
             // --- Initialization ---
             animateBlobs();
